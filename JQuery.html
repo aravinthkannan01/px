@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parking System</title>
+    <link rel="stylesheet" href="b.css">  
+</head>
+<body>
+<script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+<div id="loginPage">
+    <h2>Login</h2>
+    Username:
+    <input type="text" id="username"><br><br>
+    Password:
+    <input type="password" id="password"><br><br>
+    <button id="loginBtn">LOGIN</button>
+</div>
+<div id="parkingSystem" style="display:none;">
+<h1>PARKING SYSTEM</h1>
+<button id="fourBtn">4 Wheeler</button>
+<button id="twoBtn">2 Wheeler</button>
+<button id="summaryBtn">Parking Summary</button>
+<button id="logoutBtn">Logout</button>
+<div id="form" style="display:none;">
+    <h3>Vehicle Details</h3>
+    Vehicle Number:
+    <input type="number" id="vno"><br><br>
+    Driver Name:
+    <input type="text" id="dname"><br><br>
+    <button id="submitBtn">SUBMIT</button>
+</div>
+<h2 id="fullMsg" style="display:none;">Parking Full</h2>
+<div id="slotsSection">
+    <h2>Parking Slots</h2>
+
+    <div class="slots">
+        <h3>Four Wheeler</h3>
+        <button id="f0" class="slot green">Empty</button>
+        <button id="f1" class="slot green">Empty</button>
+        <button id="f2" class="slot green">Empty</button>
+    </div>
+
+    <div class="slots">
+        <h3>Two Wheeler</h3>
+        <button id="t0" class="slot green">Empty</button>
+        <button id="t1" class="slot green">Empty</button>
+        <button id="t2" class="slot green">Empty</button>
+    </div>
+</div>
+<div id="summary" style="display:none;">
+    <h2>Parking Summary</h2>
+    <div id="summaryList"></div>
+</div>
+</div>
+<script>
+$("#loginBtn").on("click", function () {
+    let user = $("#username").val();
+    let pass = $("#password").val();
+    if (user === "aravinth" && pass === "3131") {
+        $("#loginPage").hide();
+        $("#parkingSystem").show();
+    } else {
+        alert("Invalid Login");
+    }
+});
+$("#logoutBtn").on("click", function () {
+    $("#parkingSystem").hide();
+    $("#loginPage").show();
+    $("#username").val("");
+    $("#password").val("");
+});    
+$("#fourBtn").on("click", function () {
+    setType("four");
+});
+
+$("#twoBtn").on("click", function () {
+    setType("two");
+});
+
+$("#summaryBtn").on("click", function () {
+    showSummary();
+});
+
+$("#submitBtn").on("click", function () {
+    parkVehicle();
+});
+
+let vehicleType = "";
+let fourWheelers = [];
+let twoWheelers = [];
+function setType(type) {
+    vehicleType = type;
+    $("#form").show();
+    $("#slotsSection").show();
+    $("#summary").hide();
+    $("#fullMsg").hide();
+}
+function showSummary() {
+    $("#summary").show();
+    $("#form").hide();
+    $("#slotsSection").hide();
+}
+function parkVehicle() {
+    let vno = $("#vno").val();
+    let name = $("#dname").val();
+    if (vehicleType === "four") {
+        if (fourWheelers.length >= 3) {
+            $("#fullMsg").show();
+        }
+        let slot = fourWheelers.length;
+        fourWheelers.push({ vno, name, slot });
+        updateSlot("f" + slot, vno, name);
+        addToSummary(vno, name, "Four Wheeler", slot);
+    }
+    if (vehicleType === "two") {
+        if (twoWheelers.length >= 3) {
+            $("#fullMsg").show();
+        }
+        let slot = twoWheelers.length;
+        twoWheelers.push({ vno, name, slot });
+        updateSlot("t" + slot, vno, name);
+        addToSummary(vno, name, "Two Wheeler", slot);
+    }
+}
+function updateSlot(id, vno, name) {
+        $("#" + id) 
+        .removeClass("green") 
+        .addClass("red") 
+        .html(name + "<br>" + vno);
+}
+function addToSummary(vno, name, type, slot) {
+    let card =           
+            `<div class="summary-card">
+            <p><strong>Vehicle No:</strong> ${vno}</p>
+            <p><strong>Driver:</strong> ${name}</p>
+            <p><strong>Type:</strong> ${type}</p>
+            <p><strong>Slot:</strong> Slot ${slot}</p>
+        </div>`;
+    $("#summaryList").append(card);
+}
+</script>
+</body>
+</html>

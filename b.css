@@ -1,0 +1,40 @@
+body {
+    text-align: center;
+    background-color: #26b9dd;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+}
+.slot {
+    width: 200px;
+    margin: 5px auto;
+    color: white;
+}
+
+.green {
+    background-color: green;
+}
+
+.red{
+    background-color: red;
+}
+
+table { 
+    margin: auto;
+    width: 800px;
+}
+th, td {
+    border: 1px solid black;
+}
+#fullMsg{
+    color: red;
+}
+.summary-card {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    background: #f9f9f9;
+}

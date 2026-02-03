@@ -1,0 +1,112 @@
+<html>
+<head>
+    <link rel="stylesheet" href="b.css">
+</head>
+<body>
+<h1>PARKING SYSTEM</h1>
+<button onclick="setType('four')">4 Wheeler</button>
+<button onclick="setType('two')">2 Wheeler</button>
+<button onclick ="summary()">parking summary</button>
+<div id="form" style="display:none;">
+    <h3>Vehicle Details</h3>
+    Vehicle Number:
+    <input type="number" id="vno"><br><br>
+    Driver Name:
+    <input type="text" id="dname"><br><br>
+    <button onclick="parkVehicle()">SUBMIT</button>
+</div>
+<h1 id="fullMsg" style="display:none;">
+     Parking Full
+</h1>
+<div id="slotsSection">
+<h2>Parking Slots</h2>
+<div class="slots">
+    <h3>Four Wheeler</h3>
+    <button id="f0" class="slot green">Empty</button>
+    <button id="f1" class="slot green">Empty</button>
+    <button id="f2" class="slot green">Empty</button>
+</div>
+<div class="slots">
+    <h3>Two Wheeler</h3>
+    <button id="t0" class="slot green">Empty</button>
+    <button id="t1" class="slot green">Empty</button>
+    <button id="t2" class="slot green">Empty</button>
+</div>
+</div>
+<div id="summary" style="display:none;">
+<h2>Parking Summary</h2>
+<table id="table">
+    <tr>
+        <th>Vehicle No</th>
+        <th>Driver</th>
+        <th>Type</th>
+        <th>Slot</th>
+    </tr>
+</table>
+</div>
+<script>
+function summary() {
+    document.getElementById("summary").style.display = "block";
+     document.getElementById("form").style.display = "none";
+    document.getElementById("slotsSection").style.display = "none";
+}
+let vehicleType = "";
+let fourWheelers = [];
+let twoWheelers = [];
+function setType(type) {
+    vehicleType = type;
+     document.getElementById("form").style.display = "block";
+    document.getElementById("slotsSection").style.display = "block";
+    document.getElementById("summary").style.display = "none";
+}
+function parkVehicle() {
+    let vno = document.getElementById("vno").value;
+    let name = document.getElementById("dname").value;
+    if (vehicleType === "four") {
+        if (fourWheelers.length >= 3) {
+        document.getElementById("fullMsg").style.display = "block";
+    }
+        let slot = fourWheelers.length;
+
+        fourWheelers.push({
+            vehicleNo: vno,
+            driver: name,
+            slot: slot
+        });
+        updateSlot("f" + slot, vno, name);
+        addToTable(vno, name, "Four Wheeler", slot);
+    }
+    if (vehicleType === "two") {
+        if (twoWheelers.length >= 3) {
+        document.getElementById("fullMsg").style.display = "block";
+    }
+        let slot = twoWheelers.length;
+
+        twoWheelers.push({
+            vehicleNo: vno,
+            driver: name,
+            slot: slot
+        });
+        updateSlot("t" + slot, vno, name);
+        addToTable(vno, name, "Two Wheeler", slot);
+    }   
+}
+function updateSlot(id, vno, name) {   
+   let slotBtn = document.getElementById(id);
+    slotBtn.classList.remove("green");
+    slotBtn.classList.add("red");
+    slotBtn.innerHTML = name + "<br>" + vno;
+}
+function addToTable(vno, name, type, slot) {
+    let table = document.getElementById("table");
+    let row = table.insertRow();
+    row.insertCell(0).innerHTML = vno;
+    row.insertCell(1).innerHTML = name;
+    row.insertCell(2).innerHTML = type;
+    row.insertCell(3).innerHTML = "Slot " + slot;
+}
+
+</script>
+</body>
+</html>
+
